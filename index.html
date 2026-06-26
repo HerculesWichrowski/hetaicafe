@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Het AI Café — een herhalende hackathon-serie waar studenten, docenten, professionals en bedrijven samenwerken aan AI-oplossingen voor de circulaire bouwtransitie." />
+  <title>Het AI Café — Samen bouwen aan de toekomst van AI</title>
+  <style>
+    /* =========================================================
+       Design tokens
+       ========================================================= */
+    :root {
+      --navy: #1B2A4A;
+      --navy-2: #243560;
+      --navy-3: #0F1A33;
+      --amber: #E8A838;
+      --amber-2: #F2C168;
+      --amber-soft: #FFF4DC;
+      --cream: #FAF7F0;
+      --white: #FFFFFF;
+      --ink: #1F2937;
+      --muted: #5B6478;
+      --line: #E5E2D8;
+      --shadow-sm: 0 1px 2px rgba(15, 26, 51, 0.06), 0 1px 3px rgba(15, 26, 51, 0.04);
+      --shadow-md: 0 6px 16px rgba(15, 26, 51, 0.08), 0 2px 4px rgba(15, 26, 51, 0.04);
+      --shadow-lg: 0 18px 40px rgba(15, 26, 51, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --maxw: 1140px;
+      --gutter: 24px;
+    }
+
+    /* =========================================================
+       Base
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { color: var(--amber); }
+    h1, h2, h3, h4 { color: var(--navy); line-height: 1.2; margin: 0 0 0.5em; font-weight: 700; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+    h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0 0 1em; color: var(--muted); }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* =========================================================
+       Navigation
+       ========================================================= */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(8px);
+      -webkit-backdrop-filter: saturate(180%) blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--navy);
+      display: grid; place-items: center;
+      color: var(--amber);
+      font-weight: 800; font-size: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-name { font-size: 1.05rem; letter-spacing: 0.01em; }
+    .brand-name span { color: var(--amber); }
+    .nav-links { display: flex; gap: 6px; align-items: center; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 999px;
+      font-weight: 500; font-size: 0.95rem; color: var(--navy);
+    }
+    .nav-links a:hover { background: var(--cream); color: var(--navy); }
+    .nav-links a.active { background: var(--navy); color: var(--white); }
+    .nav-cta {
+      background: var(--amber); color: var(--navy-3);
+      padding: 9px 18px; border-radius: 999px; font-weight: 600;
+      margin-left: 8px;
+    }
+    .nav-cta:hover { background: var(--amber-2); color: var(--navy-3); }
+    @media (max-width: 720px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    /* =========================================================
+       Hero
+       ========================================================= */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(1100px 600px at 90% -10%, rgba(232, 168, 56, 0.18), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(232, 168, 56, 0.10), transparent 60%),
+        linear-gradient(180deg, var(--cream) 0%, #FFFFFF 100%);
+      padding: 88px 0 96px;
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--line);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .eyebrow .dot { width: 8px; height: 8px; background: var(--amber); border-radius: 999px; box-shadow: 0 0 0 4px rgba(232, 168, 56, 0.18); }
+    .hero h1 { color: var(--navy-3); }
+    .hero h1 .accent { color: var(--amber); }
+    .hero p.lead { font-size: 1.12rem; color: var(--muted); max-width: 56ch; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px;
+      font-weight: 600; font-size: 0.98rem;
+      transition: transform 0.12s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--navy); color: var(--white); box-shadow: var(--shadow-md); }
+    .btn-primary:hover { background: var(--navy-2); color: var(--white); transform: translateY(-1px); }
+    .btn-ghost { background: var(--white); color: var(--navy); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--navy); color: var(--navy); }
+    .btn-amber { background: var(--amber); color: var(--navy-3); }
+    .btn-amber:hover { background: var(--amber-2); color: var(--navy-3); }
+
+    .hero-card {
+      position: relative;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line);
+    }
+    .hero-card .label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .hero-card h3 { font-size: 1.35rem; margin: 8px 0 18px; color: var(--navy); }
+    .metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    .metric {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .metric .v { font-size: 1.6rem; font-weight: 700; color: var(--navy); line-height: 1; }
+    .metric .k { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .stream {
+      border-top: 1px dashed var(--line);
+      padding-top: 16px;
+    }
+    .stream-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+    .stream-item + .stream-item { border-top: 1px solid var(--line); }
+    .stream-item .name { font-weight: 600; color: var(--navy); }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .pill-amber { background: var(--amber-soft); color: var(--navy-3); }
+    .pill-navy { background: rgba(27, 42, 74, 0.08); color: var(--navy); }
+
+    @media (max-width: 860px) {
+      .hero { padding: 56px 0 64px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    /* =========================================================
+       Section primitives
+       ========================================================= */
+    section { padding: 80px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .section-head .eyebrow { margin-bottom: 14px; }
+    .section-head p { font-size: 1.05rem; }
+
+    /* =========================================================
+       Audience cards
+       ========================================================= */
+    .audience { background: var(--white); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(27, 42, 74, 0.18); }
+    .card-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--amber-soft);
+      display: grid; place-items: center;
+      color: var(--navy-3);
+      margin-bottom: 16px;
+      font-size: 1.4rem; font-weight: 700;
+    }
+    .card h3 { margin-bottom: 8px; }
+    .card p { margin-bottom: 0; font-size: 0.97rem; }
+    .card ul { margin: 16px 0 0; padding-left: 18px; color: var(--muted); }
+    .card ul li { margin-bottom: 6px; font-size: 0.95rem; }
+    @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+
+    /* =========================================================
+       Process steps
+       ========================================================= */
+    .process { background: var(--cream); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; }
+    .step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      position: relative;
+    }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--navy); color: var(--amber);
+      display: grid; place-items: center;
+      font-weight: 700; font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .step h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .step p { font-size: 0.94rem; margin: 0; }
+    @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+    /* =========================================================
+       Partners
+       ========================================================= */
+    .partners { background: var(--white); }
+    .partners-row {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+      align-items: stretch;
+    }
+    .partner {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px 14px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 96px;
+    }
+    .partner .pname { font-weight: 700; color: var(--navy); font-size: 0.98rem; }
+    .partner .prole { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    @media (max-width: 860px) { .partners-row { grid-template-columns: repeat(2, 1fr); } }
+
+    /* =========================================================
+       CTA strip
+       ========================================================= */
+    .cta {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 56px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .cta h2 { color: var(--white); margin-bottom: 8px; }
+    .cta p { color: rgba(255, 255, 255, 0.78); margin: 0; }
+    .cta .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+    @media (max-width: 860px) { .cta { grid-template-columns: 1fr; padding: 36px; } .cta .ctas { justify-content: flex-start; } }
+
+    /* =========================================================
+       Footer
+       ========================================================= */
+    footer { background: var(--navy-3); color: rgba(255, 255, 255, 0.78); padding: 56px 0 28px; margin-top: 0; }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+    .foot-grid h4 { color: var(--white); font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+    .foot-grid a { color: rgba(255, 255, 255, 0.78); display: block; padding: 4px 0; }
+    .foot-grid a:hover { color: var(--amber); }
+    .foot-brand .brand { color: var(--white); }
+    .foot-brand .brand-mark { background: var(--amber); color: var(--navy-3); }
+    .foot-bottom {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 0.86rem; color: rgba(255, 255, 255, 0.55);
+    }
+    @media (max-width: 720px) { .foot-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Het AI Café — home">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span class="brand-name">Het AI <span>Café</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Hoofdnavigatie">
+        <a href="index.html" class="active">Home</a>
+        <a href="concept.html">Concept</a>
+        <a href="funding.html">Funding</a>
+        <a class="nav-cta" href="funding.html#partner-worden">Partner worden</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Editie #01 — ConstructAI · Live</span>
+        <h1>Samen bouwen aan de <span class="accent">toekomst van AI</span></h1>
+        <p class="lead">
+          Het AI Café is een herhalende hackathon-serie waar studenten, docenten, professionals en
+          werkgevers in één dag samen een werkend AI-prototype bouwen voor de circulaire bouwtransitie.
+          Geen pitchdeck. Wel een café, een uitdaging en een team.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#proces">Bekijk hoe het werkt</a>
+          <a class="btn btn-ghost" href="concept.html">Het concept →</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Live status">
+        <span class="label">Live · deze week</span>
+        <h3>ConstructAI @ TechCampus Lab</h3>
+        <div class="metric-row">
+          <div class="metric"><div class="v">42</div><div class="k">Deelnemers vandaag</div></div>
+          <div class="metric"><div class="v">11</div><div class="k">Teams in de zaal</div></div>
+          <div class="metric"><div class="v">4</div><div class="k">Faculteiten aan tafel</div></div>
+          <div class="metric"><div class="v">8u</div><div class="k">Van idee tot demo</div></div>
+        </div>
+        <div class="stream">
+          <div class="stream-item">
+            <span class="name">09:30 — Opening &amp; challenge</span>
+            <span class="pill pill-amber">Live</span>
+          </div>
+          <div class="stream-item">
+            <span class="name">12:00 — Teamvorming &amp; lunch</span>
+            <span class="pill pill-navy">Straks</span>
+          </div>
+          <div class="stream-item">
+            <span class="name">17:30 — Demo's &amp; jurering</span>
+            <span class="pill pill-navy">Later</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Audience -->
+  <section class="audience">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Voor wie</span>
+        <h2>Eén middag. Drie perspectieven. Eén uitkomst.</h2>
+        <p>Iedere editie brengt drie werelden aan tafel — en precies dát maakt de prototypes werkbaar in de praktijk.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">S</div>
+          <h3>Studenten</h3>
+          <p>Een echte bouwplaats voor je studie. Je werkt aan een vraagstuk dat dezelfde week nog in een team wordt opgepakt door een bedrijf.</p>
+          <ul>
+            <li>Studiepunten &amp; certificaten</li>
+            <li>Directe feedback van professionals</li>
+            <li>Eerste lijst met echte projecten op je CV</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">P</div>
+          <h3>Professionals</h3>
+          <p>Een middag uit de waan van de dag, met een ruimte om te experimenteren met AI op een vraagstuk dat ertoe doet.</p>
+          <ul>
+            <li>Praktijkgerichte AI-experimenten</li>
+            <li>Nieuwe collega's en vakgenoten</li>
+            <li>Zichtbare rol in het lokale ecosysteem</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">B</div>
+          <h3>Bedrijven</h3>
+          <p>Je levert een concrete vraag in en krijgt 8 uur later meerdere werkende prototypes — zonder een consultancytraject te starten.</p>
+          <ul>
+            <li>Toegang tot talent en frisse perspectieven</li>
+            <li>Snellere validatie van AI-ideeën</li>
+            <li>Zichtbaar partnership in de regio</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process" id="proces">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Het ritme</span>
+        <h2>Vier stappen. Acht uur. Eén demo.</h2>
+        <p>De kracht zit in de eenvoud. Geen weken aan voorbereiding — gewoon een strak format dat zich elke editie opnieuw bewijst.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">1</div>
+          <h3>Praatje</h3>
+          <p>Een partner of docent pitchet de uitdaging van deze editie in 10 minuten. Geen slides, één verhaal.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">2</div>
+          <h3>Teamwerk</h3>
+          <p>Deelnemers vormen teams van 3–5 personen, mix van studenten, docenten en professionals.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">3</div>
+          <h3>Prototype</h3>
+          <p>Acht uur bouwen met eigen laptops, API-keys en data. Tussendoor koffie, lunch en korte coach-momenten.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">4</div>
+          <h3>Impact</h3>
+          <p>Demo's van 3 minuten. Een jury kiest de meest werkbare oplossing — en het winnende team gaat door.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="partners">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Samen</span>
+        <h2>Partners die het mogelijk maken</h2>
+        <p>Het AI Café is een gezamenlijk initiatief van onderwijs, overheid en bedrijfsleven in de regio Den Haag.</p>
+      </div>
+      <div class="partners-row">
+        <div class="partner"><div class="pname">Emplex</div><div class="prole">Initiatiefnemer &amp; producent</div></div>
+        <div class="partner"><div class="pname">Digiwerkplaats</div><div class="prole">Community &amp; faciliteit</div></div>
+        <div class="partner"><div class="pname">Mondriaan</div><div class="prole">Onderwijs &amp; studenten</div></div>
+        <div class="partner"><div class="pname">De Haagse Hogeschool</div><div class="prole">Onderzoek &amp; docenten</div></div>
+        <div class="partner"><div class="pname">HAAI</div><div class="prole">AI-expertise &amp; netwerk</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>Wil je de volgende editie hosten of sponsoren?</h2>
+          <p>We zoeken partners die een échte vraag hebben — en teams die willen bouwen. Eén middag, veel impact.</p>
+        </div>
+        <div class="ctas">
+          <a class="btn btn-amber" href="funding.html#partner-worden">Partner worden</a>
+          <a class="btn btn-ghost" href="concept.html">Lees het concept</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">AI</span>
+            <span class="brand-name">Het AI Café</span>
+          </a>
+          <p style="margin-top:14px; max-width: 36ch;">Een initiatief van Emplex in samenwerking met onderwijs, overheid en bedrijven in de regio Den Haag.</p>
+        </div>
+        <div>
+          <h4>Verken</h4>
+          <a href="index.html">Home</a>
+          <a href="concept.html">Het concept</a>
+          <a href="funding.html">Funding &amp; partners</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="mailto:hallo@hetaicafe.nl">hallo@hetaicafe.nl</a>
+          <a href="https://techniekict.rocmondriaan.nl/digital-operations-centre/" target="_blank" rel="noopener">Roc Mondriaan — DOC</a>
+          <a href="#">TechCampus Lab, Den Haag</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year"></span> Het AI Café · Een Emplex initiatief</span>
+        <span>Prototype · v0.1 POC</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
