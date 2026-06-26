@@ -19,7 +19,7 @@
       --cream: #FAF7F0;
       --white: #FFFFFF;
       --ink: #1F2937;
-      --muted: #5B6478;
+      --muted: #525C6F;
       --line: #E5E2D8;
       --shadow-sm: 0 1px 2px rgba(15, 26, 51, 0.06), 0 1px 3px rgba(15, 26, 51, 0.04);
       --shadow-md: 0 6px 16px rgba(15, 26, 51, 0.08), 0 2px 4px rgba(15, 26, 51, 0.04);
@@ -53,6 +53,13 @@
     h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
     h3 { font-size: 1.2rem; }
     p { margin: 0 0 1em; color: var(--muted); }
+    /* Body/contextual links need visual affordance — underlines for prose only.
+       Nav links, buttons, footer, and card/CTA links stay underline-free. */
+    p a, li a, h1 a, h2 a, h3 a, h4 a, .lead a, .prose a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
     .container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 
     /* =========================================================
@@ -90,8 +97,69 @@
       margin-left: 8px;
     }
     .nav-cta:hover { background: var(--amber-2); color: var(--navy-3); }
+
+    /* Mobile menu toggle (hamburger) — shown only on small screens */
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      width: 44px; height: 44px;
+      padding: 0;
+      align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--navy);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .nav-toggle:hover { border-color: var(--navy); background: var(--cream); }
+    .nav-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    .nav-toggle-bars {
+      position: relative;
+      display: block;
+      width: 22px; height: 16px;
+    }
+    .nav-toggle-bars span {
+      position: absolute; left: 0;
+      width: 100%; height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease, top 0.2s ease;
+    }
+    .nav-toggle-bars span:nth-child(1) { top: 0; }
+    .nav-toggle-bars span:nth-child(2) { top: 7px; }
+    .nav-toggle-bars span:nth-child(3) { top: 14px; }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1) { top: 7px; transform: rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+
     @media (max-width: 720px) {
-      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-inner { position: relative; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px var(--gutter) 16px;
+        background: var(--white);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+        display: none;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a {
+        width: 100%;
+        text-align: left;
+        padding: 12px 14px;
+        border-radius: 12px;
+      }
+      .nav-links a.nav-cta {
+        margin-left: 0;
+        margin-top: 6px;
+        text-align: center;
+      }
     }
 
     /* =========================================================
@@ -282,7 +350,7 @@
     .foot-bottom {
       margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font-size: 0.86rem; color: rgba(255, 255, 255, 0.55);
+      font-size: 0.86rem; color: rgba(255, 255, 255, 0.78);
     }
     @media (max-width: 720px) { .foot-grid { grid-template-columns: 1fr; } }
   </style>
@@ -295,12 +363,20 @@
         <span class="brand-mark" aria-hidden="true">AI</span>
         <span class="brand-name">Het AI <span>Café</span></span>
       </a>
-      <nav class="nav-links" aria-label="Hoofdnavigatie">
+      <nav id="primary-nav" class="nav-links" aria-label="Hoofdnavigatie">
         <a href="index.html" class="active">Home</a>
         <a href="concept.html">Concept</a>
         <a href="funding.html">Funding</a>
         <a class="nav-cta" href="funding.html#partner-worden">Partner worden</a>
       </nav>
+      <button class="nav-toggle" type="button"
+              aria-expanded="false"
+              aria-controls="primary-nav"
+              aria-label="Menu openen">
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
     </div>
   </header>
 
@@ -490,6 +566,42 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile navigation: keyboard-accessible hamburger toggle.
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var menu = document.getElementById('primary-nav');
+      if (!toggle || !menu) return;
+
+      function setOpen(open) {
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+        menu.classList.toggle('is-open', open);
+      }
+
+      toggle.addEventListener('click', function () {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      // Close menu when a link is activated.
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+      });
+
+      // Escape key closes the menu and returns focus to the toggle.
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+
+      // If the viewport grows past the mobile breakpoint, reset state.
+      var mq = window.matchMedia('(min-width: 721px)');
+      var onChange = function (e) { if (e.matches) setOpen(false); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    })();
   </script>
 </body>
 </html>
